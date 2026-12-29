@@ -77,6 +77,11 @@ export function formatDuration(totalSeconds: number): string {
   return parts.join('');
 }
 
+/** 現在のペースで5km走った場合の換算タイムを整形する（秒は四捨五入）。 */
+export function formatFiveKmTime(paceSecondsPerKm: number): string {
+  return formatDuration(Math.round(paceSecondsPerKm * 5));
+}
+
 /** 距離を「10 km」形式に整形する（末尾の不要な0は落とす）。 */
 export function formatDistance(distanceKm: number): string {
   return `${Number(distanceKm.toFixed(3))} km`;
