@@ -90,6 +90,9 @@ describe('format', () => {
     expect(formatFiveKmTime(305.4)).toBe('25分27秒');
     expect(formatFiveKmTime(720)).toBe('1時間');
     expect(formatFiveKmTime(359.9)).toBe('30分');
+    expect(formatFiveKmTime(Number.NaN)).toBe('—');
+    expect(formatFiveKmTime(Number.POSITIVE_INFINITY)).toBe('—');
+    expect(formatFiveKmTime(-1)).toBe('—');
   });
   it('結果行をコピー用テキストにする', () => {
     expect(

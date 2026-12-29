@@ -79,6 +79,7 @@ export function formatDuration(totalSeconds: number): string {
 
 /** 現在のペースで5km走った場合の換算タイムを整形する（秒は四捨五入）。 */
 export function formatFiveKmTime(paceSecondsPerKm: number): string {
+  if (!Number.isFinite(paceSecondsPerKm) || paceSecondsPerKm < 0) return '—';
   return formatDuration(Math.round(paceSecondsPerKm * 5));
 }
 
