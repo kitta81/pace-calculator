@@ -22,6 +22,7 @@ describe('App', () => {
     const result = screen.getByLabelText('ペース計算の結果');
     expect(result).toHaveTextContent(`5'00"/km`);
     expect(result).toHaveTextContent('12.00 km/h');
+    expect(result).toHaveTextContent('5km換算タイム25分');
   });
 
   it('初期値では10km・50分で5分/kmになる', () => {
