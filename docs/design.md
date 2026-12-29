@@ -13,7 +13,7 @@
 
 - `src/main.tsx` / `src/App.tsx`: エントリポイントと画面全体
 - `src/domain/types.ts`: 型定義（計算入力 `CalcInputs`、初期値）
-- `src/domain/logic.ts`: 純粋関数（距離・時間の解析、ペース計算 `calcPace`、表示整形、コピー用テキスト整形 `formatResultText`）
+- `src/domain/logic.ts`: 純粋関数（距離・時間の解析、ペース計算 `calcPace`、5km換算タイム `formatFiveKmTime`、表示整形、コピー用テキスト整形 `formatResultText`）
 - `src/domain/storage.ts`: localStorage への入力の保存・読み込み
 - `src/components/ResultCard.tsx`: 計算結果の表示部品（ラベルと値の行。`copyable` のとき全行コピーボタン付き）
 - テストは対象モジュールの隣に同居させる

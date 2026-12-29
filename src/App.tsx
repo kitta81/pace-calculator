@@ -11,7 +11,14 @@ import {
 } from '@mantine/core';
 import { useEffect, useState } from 'react';
 import { ResultCard } from './components/ResultCard';
-import { calcPace, formatDistance, formatDuration, formatPace, formatSpeed } from './domain/logic';
+import {
+  calcPace,
+  formatDistance,
+  formatDuration,
+  formatFiveKmTime,
+  formatPace,
+  formatSpeed,
+} from './domain/logic';
 import { loadInputs, saveInputs } from './domain/storage';
 import { defaultInputs, type CalcInputs } from './domain/types';
 
@@ -107,6 +114,10 @@ export default function App() {
                     label: '速度',
                     value: result ? formatSpeed(result.speedKmh) : '—',
                     emphasized: true,
+                  },
+                  {
+                    label: '5km換算タイム',
+                    value: result ? formatFiveKmTime(result.paceSecondsPerKm) : '—',
                   },
                   {
                     label: '距離',

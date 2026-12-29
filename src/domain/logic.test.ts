@@ -3,6 +3,7 @@ import {
   calcPace,
   formatDistance,
   formatDuration,
+  formatFiveKmTime,
   formatPace,
   formatResultText,
   formatSpeed,
@@ -83,6 +84,15 @@ describe('format', () => {
     expect(formatDuration(3600)).toBe('1時間');
     expect(formatDuration(45)).toBe('45秒');
     expect(formatDuration(0)).toBe('0秒');
+  });
+  it('5km換算タイム表示（ペース×5、秒は四捨五入）', () => {
+    expect(formatFiveKmTime(300)).toBe('25分');
+    expect(formatFiveKmTime(305.4)).toBe('25分27秒');
+    expect(formatFiveKmTime(720)).toBe('1時間');
+    expect(formatFiveKmTime(359.9)).toBe('30分');
+    expect(formatFiveKmTime(Number.NaN)).toBe('—');
+    expect(formatFiveKmTime(Number.POSITIVE_INFINITY)).toBe('—');
+    expect(formatFiveKmTime(-1)).toBe('—');
   });
   it('結果行をコピー用テキストにする', () => {
     expect(
